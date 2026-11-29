@@ -191,9 +191,11 @@ In the terminal interface, kftui shows logs in the Logs panel and records warnin
 | `KUBECONFIG` | Custom kubeconfig path | `/path/to/config` |
 | `GITHUB_TOKEN` | GitHub token for private repository imports | `ghp_xxxxxxxxxxxx` |
 | `DO_NOT_TRACK` | Turns off crash reports and performance data | `1` |
-| `HTTPS_PROXY` | HTTPS proxy for the Kubernetes API | `http://proxy:8080` |
-| `HTTP_PROXY` | HTTP proxy for the Kubernetes API | `http://proxy:8080` |
-| `NO_PROXY` | Hosts that bypass the proxy | `localhost,127.0.0.1` |
+| `HTTPS_PROXY` | Proxy for the Kubernetes API when the kubeconfig cluster has no `proxy-url` | `http://proxy:8080` |
 | `TERM` | Terminal type for kftui | `xterm-256color` |
+
+For port forwards, kftui uses the cluster's `proxy-url` from the kubeconfig, or `HTTPS_PROXY` (also `https_proxy`) when the cluster has none. It ignores `HTTP_PROXY` and `NO_PROXY` for this connection.
+
+Use an `http`, `socks5` or `socks5h` proxy. The API server can still use HTTPS through the tunnel, but the connection to the proxy itself doesn't support TLS. If the proxy needs a login, put the user and password in the URL, for example `http://user:password@proxy:8080`. Percent-encode `@` and `:` in the password.
 
 See [CLI Reference](/docs/resources/cli-reference) for startup commands and data directory paths.
